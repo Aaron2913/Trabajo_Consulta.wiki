@@ -58,8 +58,8 @@ for (i <- funciones.indices) {
 ```
 ## Resultados
 ```Scala
-Integral Obtenida : 7.333333333333333  Calcular el Error:0.0033333333333329662 
-Integral Obtenida : 7.0  Calcular el Error:1.0 
+Integral Obtenida : 7.333333333333333   Calcular el Error:0.0033333333333329662 
+Integral Obtenida : 7.0                 Calcular el Error:1.0 
 Integral Obtenida : 1.9583333333333333  Calcular el Error:1.374666666666667
 Integral Obtenida : 1.0999999999999999  Calcular el Error:0.0013899999999997803 
 Integral Obtenida : 1.7188611518765928  Calcular el Error:5.811518765928003E-4 
