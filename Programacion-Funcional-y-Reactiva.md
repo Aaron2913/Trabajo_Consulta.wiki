@@ -3,6 +3,23 @@
 ## Metodo Simpson
 La regla 1/3 de Simpson se utiliza para encontrar el valor aproximado de una integral definida . Por lo general, utilizamos el teorema fundamental del cálculo para evaluar una integral definida. Pero, a veces, no es posible aplicar ninguna de las técnicas de integración para la misma.
 
+Crear una función con nombre (integracion) que use el método de Simpson para
+calcular el valor aproximado de cualquier función . Se recomienda analizar lo
+siguiente:
+1. El tipo de dato que devolverá la función integracion
+```scala
+def integracion(f: Double => Double, a: Double, b: Double): Double 
+```
+2. ¿Cuáles son los parámetros que recibe la función?
+```scala
+def integracion(f: Double => Double, a: Double, b: Double): Double
+```
+Parametros que recibe la Funcion :
+   ```
+    f: una función de tipo Double => Double.
+    a: el límite inferior de integración (de tipo Double).
+    b: el límite superior de integración (de tipo Double).
+```
 ```scala
 // Función para calcular la integral usando el metodo de Simpson 1/3
 def integracion(f: Double => Double, a: Double, b: Double): Double = {
