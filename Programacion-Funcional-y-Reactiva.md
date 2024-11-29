@@ -19,16 +19,9 @@ def f5(x: Double): Double = math.exp(x)
 def f6(x: Double): Double = 1 / (x - 1)
 def f7(x: Double): Double = 1 / (1 + x * x)
 
-// Intervalos de integración
-val limites: List[(Double, Double)] = List(
-  (3.0, 5.0), // limites para f1
-  (1.0, 2.0), // limites para f2
-  (0.0, 1.0), // limites para f3
-  (1.0, 2.0), // limites para f4
-  (0.0, 1.0), // limites para f5
-  (1.5, 2.0), // limites para f6
-  (0.0, 1.0) // limites para f7
-)
+// Intervalos de integración (listas separadas para a y b)
+val limitesA: List[Double] = List(3.0, 1.0, 0.0, 1.0, 0.0, 1.5, 0.0)
+val limitesB: List[Double] = List(5.0, 2.0, 1.0, 2.0, 1.0, 2.0, 1.0)
 
 // Aproximaciones
 val valoresEsperados: List[Double] = List(
@@ -40,6 +33,7 @@ val valoresEsperados: List[Double] = List(
   0.828427, // Resultado esperado para f6
   0.785398  // Resultado esperado para f7
 )
+
 // Función para calcular el error absoluto
 def calcularError(valorEsperado: Double, valorObtenido: Double): Double = {
   val diferencia = valorEsperado - valorObtenido
@@ -47,14 +41,16 @@ def calcularError(valorEsperado: Double, valorObtenido: Double): Double = {
 }
 
 // Aproximación de las integrales y cálculo de errores
-val funciones:List[Double=>Double]=List(f1,f2,f3,f4,f5,f6,f7)
+val funciones: List[Double => Double] = List(f1, f2, f3, f4, f5, f6, f7)
 for (i <- funciones.indices) {
-  val f = funciones(i) //Obtiene la funcion actual
-  val (a, b) = limites(i)//Obtiente los limites de integracion
+  val f = funciones(i) // Obtiene la función actual
+  val a = limitesA(i) // Obtiene el límite inferior de integración
+  val b = limitesB(i) // Obtiene el límite superior de integración
   val valorObtenido = integracion(f, a, b)
   val error = calcularError(valoresEsperados(i), valorObtenido)
   print(" Integral Obtenida : " + valorObtenido + " Calcular el Error:" + error)
 }
+
 ```
 ## Resultados
 ```Scala
